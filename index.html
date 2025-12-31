@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Migration v2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Token Migration Portal</h1>
+            <p>Upgrade your tokens to v2</p>
+        </div>
+    </div>
+
+    <!-- Popup 1: Initial Migration Prompt -->
+    <div id="popup1" class="popup active">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Token Migration</h2>
+            </div>
+            <div class="popup-body">
+                <p>Ready to migrate your tokens to v2?</p>
+            </div>
+            <div class="popup-footer">
+                <button id="migrateBtn" class="btn btn-primary">Migrate to v2</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup 2: Burn Address Instructions -->
+    <div id="popup2" class="popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Burn Your v1 Tokens</h2>
+            </div>
+            <div class="popup-body">
+                <p>Send your v1 tokens to the burn address below:</p>
+                <div class="address-box">
+                    <code id="burnAddress">J3VSorfMH2yNW5Ai7hgT3zyqZUTUX5ajrNEmgrhduunE</code>
+                    <button id="copyBtn" class="btn-copy" title="Copy address">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="popup-footer">
+                <button id="confirmBurnBtn" class="btn btn-primary">Confirm Burn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup 3: Transaction Hash Input -->
+    <div id="popup3" class="popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Input Transaction Hash</h2>
+            </div>
+            <div class="popup-body">
+                <p>Input transaction hash:</p>
+                <input type="text" id="txHashInput" class="input-field" placeholder="Enter transaction hash..." />
+            </div>
+            <div class="popup-footer">
+                <button id="confirmTxBtn" class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup 4: Loading and Confirmation -->
+    <div id="popup4" class="popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2 id="popup4Title">Processing...</h2>
+            </div>
+            <div class="popup-body">
+                <div id="loadingSpinner" class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+                <p id="popup4Message">Please wait while we process your transaction</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
